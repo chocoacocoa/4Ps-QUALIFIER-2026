@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4Ps Qualifier 2026 — DSWD</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #003087;
+  --blue-mid: #0052cc;
+  --blue-light: #e8f0fe;
+  --blue-lighter: #f0f5ff;
+  --red: #cc0001;
+  --red-light: #fff0f0;
+  --gold: #f5a623;
+  --gold-light: #fff8e6;
+  --green: #1a7a4a;
+  --green-light: #e8f7ef;
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-mid: #374151;
+  --text-muted: #6b7280;
+  --gray-light: #f3f4f6;
+  --white: #ffffff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#f9fafb;color:var(--text);min-height:100vh;}
+
+.header{background:var(--blue-mid);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:72px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+.header-logos{display:flex;align-items:center;gap:12px;}
+.header-title-block{margin-left:14px;border-left:1px solid rgba(255,255,255,0.25);padding-left:14px;}
+.header-title{font-size:13px;font-weight:700;color:#fff;letter-spacing:0.3px;line-height:1.3;}
+.header-sub{font-size:9px;color:rgba(255,255,255,0.6);letter-spacing:0.5px;margin-top:2px;}
+.header-right{display:flex;gap:18px;}
+.hdr-stat{text-align:center;}
+.hdr-stat-val{font-size:20px;font-weight:700;color:#fff;line-height:1;}
+.hdr-stat-lbl{font-size:9px;color:rgba(255,255,255,0.55);letter-spacing:1px;margin-top:2px;}
+.hdr-stat.q .hdr-stat-val{color:#6ee7b7;}
+.hdr-stat.d .hdr-stat-val{color:#fca5a5;}
+
+.page{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+
+.view{display:none;animation:fadeUp 0.2s ease;}
+.view.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* MAIN MENU */
+.menu-header{text-align:center;margin-bottom:2.25rem;padding-top:0.5rem;}
+.menu-header h1{font-size:34px;color:var(--blue);margin-bottom:6px;}
+.menu-header p{font-size:13px;color:var(--text-muted);}
+.menu-divider{width:56px;height:3px;background:var(--red);margin:10px auto;border-radius:2px;}
+
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:660px;margin:0 auto;}
+.menu-card{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:1.25rem 1.25rem 1.1rem;cursor:pointer;transition:all 0.15s;display:flex;align-items:flex-start;gap:12px;text-align:left;}
+.menu-card:hover{border-color:var(--blue-mid);box-shadow:0 4px 16px rgba(0,48,135,0.1);transform:translateY(-2px);}
+.menu-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.mi-blue{background:var(--blue-light);color:var(--blue);}
+.mi-green{background:var(--green-light);color:var(--green);}
+.mi-red{background:var(--red-light);color:var(--red);}
+.mi-gold{background:var(--gold-light);color:#b07d00;}
+.mi-gray{background:var(--gray-light);color:#374151;}
+.menu-card-num{font-size:9px;font-weight:700;color:var(--text-muted);letter-spacing:1px;margin-bottom:3px;}
+.menu-card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.menu-card-desc{font-size:11px;color:var(--text-muted);line-height:1.4;}
+
+/* PAGE HEADERS */
+.page-header{display:flex;align-items:center;gap:12px;margin-bottom:1.75rem;}
+.back-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:var(--white);border:1.5px solid var(--border);font-size:13px;font-weight:500;color:var(--text-mid);cursor:pointer;transition:all 0.15s;white-space:nowrap;flex-shrink:0;}
+.back-btn:hover{border-color:var(--blue-mid);color:var(--blue);}
+.ph-titles h2{font-size:21px;font-weight:700;color:var(--blue);}
+.ph-titles p{font-size:13px;color:var(--text-muted);margin-top:2px;}
+
+/* CARD */
+.card{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1rem;}
+.card-label{font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;}
+.card-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* STEPPER */
+.stepper{display:flex;align-items:center;margin-bottom:1.5rem;}
+.step{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-muted);}
+.step-circle{width:27px;height:27px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.step.active .step-circle{background:var(--blue);border-color:var(--blue);color:#fff;}
+.step.active{color:var(--blue);font-weight:600;}
+.step.done .step-circle{background:var(--green);border-color:var(--green);color:#fff;}
+.step.done{color:var(--green);}
+.step-line{flex:1;height:2px;background:var(--border);min-width:14px;}
+.step.done+.step-line{background:var(--green);}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group.full{grid-column:1/-1;}
+label{font-size:12px;font-weight:600;color:var(--text-mid);}
+input,select{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;width:100%;transition:border-color 0.15s;-webkit-appearance:none;}
+input:focus,select:focus{outline:none;border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(0,82,204,0.08);}
+input[readonly]{background:var(--gray-light);color:var(--blue);font-weight:600;}
+
+/* RADIO CARDS */
+.radio-group{display:flex;flex-direction:column;gap:7px;}
+.radio-card{display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:8px;border:1.5px solid var(--border);cursor:pointer;transition:all 0.15s;font-size:13px;}
+.radio-card:hover{border-color:var(--blue-mid);}
+.radio-card.sel{border-color:var(--blue);background:var(--blue-lighter);color:var(--blue);font-weight:500;}
+.radio-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;transition:all 0.15s;}
+
+/* VULN */
+.vuln-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.vuln-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;border:1.5px solid var(--border);cursor:pointer;transition:all 0.15s;font-size:13px;}
+.vuln-item:hover{border-color:var(--blue-mid);}
+.vuln-item.sel{border-color:var(--blue);background:var(--blue-lighter);color:var(--blue);font-weight:500;}
+.vuln-check{width:18px;height:18px;border-radius:4px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;transition:all 0.15s;}
+.vuln-item.sel .vuln-check{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all 0.15s;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:#002370;}
+.btn-secondary{background:var(--white);color:var(--text-mid);border:1.5px solid var(--border);}
+.btn-secondary:hover{border-color:var(--blue-mid);color:var(--blue);}
+.btn-danger{background:var(--red-light);color:var(--red);border:1.5px solid #fecaca;}
+.btn-danger:hover{background:#fee2e2;}
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border);}
+
+/* RESULT */
+.result-banner{border-radius:12px;padding:1.4rem 1.6rem;margin-bottom:1rem;display:flex;align-items:center;gap:16px;}
+.result-banner.qualified{background:var(--green-light);border:1.5px solid #a7f3d0;}
+.result-banner.disqualified{background:var(--red-light);border:1.5px solid #fecaca;}
+.result-icon{font-size:30px;}
+.result-title{font-size:21px;font-weight:700;}
+.result-banner.qualified .result-title{color:var(--green);}
+.result-banner.disqualified .result-title{color:var(--red);}
+.result-sub{font-size:13px;color:var(--text-muted);margin-top:3px;}
+
+.detail-table{width:100%;border-collapse:collapse;}
+.detail-table tr:not(:last-child) td{border-bottom:1px solid var(--border);}
+.detail-table td{padding:9px 0;font-size:13px;vertical-align:top;}
+.detail-table td:first-child{color:var(--text-muted);width:42%;font-weight:500;}
+.detail-table td:last-child{font-weight:500;color:var(--text);}
+
+.reasons{display:flex;flex-direction:column;gap:7px;margin-top:0.5rem;}
+.reason-item{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:8px;font-size:13px;}
+.reason-item.pass{background:var(--green-light);color:#166534;}
+.reason-item.fail{background:var(--red-light);color:#991b1b;}
+.reason-icon{flex-shrink:0;font-weight:700;margin-top:1px;}
+
+.note-banner{background:var(--gold-light);border:1.5px solid #fcd34d;border-radius:8px;padding:10px 14px;font-size:13px;color:#92400e;display:flex;gap:8px;}
+.hotline-bar{background:var(--blue-lighter);border:1.5px solid #bfdbfe;border-radius:8px;padding:11px 15px;font-size:12px;color:var(--blue);margin-top:0.75rem;display:flex;gap:8px;align-items:center;}
+
+/* RECORDS */
+.record-card{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:0.7rem;cursor:pointer;transition:all 0.15s;}
+.record-card:hover{border-color:var(--blue-mid);box-shadow:0 2px 8px rgba(0,48,135,0.07);}
+.record-top{display:flex;align-items:center;gap:12px;}
+.record-num{font-size:12px;color:var(--text-muted);font-weight:600;min-width:26px;}
+.record-name{font-size:15px;font-weight:700;flex:1;}
+.record-meta{font-size:12px;color:var(--text-muted);margin-top:3px;}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.5px;}
+.tag-q{background:var(--green-light);color:var(--green);}
+.tag-d{background:var(--red-light);color:var(--red);}
+.tag-review{background:var(--gold-light);color:#92400e;}
+.expand-arrow{font-size:12px;color:var(--text-muted);transition:transform 0.15s;flex-shrink:0;}
+.record-card.open .expand-arrow{transform:rotate(180deg);}
+.record-expand{display:none;padding-top:1rem;margin-top:1rem;border-top:1px solid var(--border);}
+.record-card.open .record-expand{display:block;}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:1.2rem;}
+.search-wrap input{padding-left:42px;}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--text-muted);}
+
+/* SUMMARY */
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem;}
+.sum-card{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:1.25rem;}
+.sum-val{font-size:36px;font-weight:700;line-height:1;margin-bottom:4px;}
+.sum-lbl{font-size:12px;color:var(--text-muted);}
+.sum-card.t .sum-val{color:var(--blue);}
+.sum-card.q .sum-val{color:var(--green);}
+.sum-card.d .sum-val{color:var(--red);}
+.prog-track{height:8px;background:var(--gray-light);border-radius:4px;overflow:hidden;margin-top:10px;}
+.prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width 0.6s;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(3px);z-index:200;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:14px;padding:1.75rem;max-width:420px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:fadeUp 0.2s ease;}
+.modal h3{font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.modal p{font-size:13px;color:var(--text-muted);margin-bottom:1.2rem;}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem;}
+
+/* TOAST */
+.toast-wrap{position:fixed;top:80px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:11px 16px;font-size:13px;display:flex;align-items:center;gap:9px;box-shadow:0 4px 16px rgba(0,0,0,0.1);animation:slideIn 0.2s ease;min-width:220px;}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:none;}}
+.toast.success{border-color:#bbf7d0;}
+.toast.error{border-color:#fecaca;}
+
+/* EMPTY */
+.empty{text-align:center;padding:3rem 2rem;color:var(--text-muted);}
+.empty-icon{font-size:36px;margin-bottom:1rem;}
+.empty h3{font-size:16px;font-weight:600;color:var(--text-mid);margin-bottom:4px;}
+
+/* INCOME BAR */
+.inc-track{height:4px;border-radius:2px;background:var(--gray-light);overflow:hidden;margin-top:4px;}
+.inc-fill{height:100%;border-radius:2px;}
+.inc-fill.safe{background:var(--green);}
+.inc-fill.over{background:var(--red);}
+
+@media(max-width:640px){
+  .menu-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .sum-grid{grid-template-columns:1fr;}
+  .vuln-grid{grid-template-columns:1fr;}
+  .header-right{display:none;}
+  .stepper .step span{display:none;}
+}
+
+/* LOGIN PAGE */
+.login-screen{
+  display:flex; position:fixed; inset:0; z-index:9999;
+  background:var(--blue);
+  align-items:center; justify-content:center;
+  animation:fadeUp 0.3s ease;
+}
+.login-screen.hidden{display:none;}
+.login-box{
+  background:var(--white); border-radius:16px;
+  padding:2.5rem 2rem; width:100%; max-width:400px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.3);
+  animation:fadeUp 0.35s ease;
+}
+.login-logos{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:1.5rem;}
+.login-title{text-align:center;margin-bottom:1.75rem;}
+.login-title h2{font-family:'Merriweather',serif;font-size:20px;color:var(--blue);margin-bottom:4px;}
+.login-title p{font-size:12px;color:var(--text-muted);}
+.login-divider{width:40px;height:3px;background:var(--red);margin:8px auto;}
+.login-group{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;}
+.login-group label{font-size:12px;font-weight:600;color:var(--text-mid);}
+.login-group input{
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:8px;padding:11px 14px;
+  color:var(--text);font-family:'Inter',sans-serif;font-size:14px;
+  width:100%;transition:border-color 0.15s;
+}
+.login-group input:focus{outline:none;border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(0,82,204,0.08);}
+.login-btn{
+  width:100%;padding:12px;background:var(--blue);color:#fff;
+  border:none;border-radius:8px;font-family:'Inter',sans-serif;
+  font-size:14px;font-weight:600;cursor:pointer;
+  transition:background 0.15s;margin-top:0.5rem;
+}
+.login-btn:hover{background:#002370;}
+.login-error{
+  background:var(--red-light);border:1.5px solid #fecaca;
+  border-radius:8px;padding:9px 13px;font-size:13px;
+  color:var(--red);margin-top:0.75rem;display:none;
+  text-align:center;
+}
+.login-error.show{display:block;}
+.login-footer{text-align:center;font-size:11px;color:var(--text-muted);margin-top:1.25rem;}
+</style>
+</head>
+<body>
+
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <div class="login-logos">
+      <svg height="40" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="55" cy="55" r="53" fill="white"/><circle cx="55" cy="55" r="45" fill="#0038A8"/><path d="M55 14 L55 96" stroke="#CE1126" stroke-width="3.5"/><circle cx="55" cy="55" r="13" fill="#FCD116"/><g stroke="#FCD116" stroke-width="2.2" stroke-linecap="round"><line x1="55" y1="37" x2="55" y2="31"/><line x1="55" y1="73" x2="55" y2="79"/><line x1="37" y1="55" x2="31" y2="55"/><line x1="73" y1="55" x2="79" y2="55"/></g></svg>
+      <svg height="40" viewBox="0 0 100 72" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="72" rx="6" fill="#003087"/><rect x="0" y="0" width="100" height="9" fill="#CC0001"/><rect x="0" y="63" width="100" height="9" fill="#CC0001"/><text x="50" y="46" text-anchor="middle" font-family="Arial" font-size="30" font-weight="900" fill="#FCD116">4Ps</text></svg>
+    </div>
+    <div class="login-title"><h2>4Ps Qualifier System 2026</h2><div class="login-divider"></div><p>Department of Social Welfare and Development</p></div>
+    <div class="login-group"><label>Username</label><input type="text" id="login-user" placeholder="Enter username" autocomplete="off"></div>
+    <div class="login-group"><label>Password</label><input type="password" id="login-pass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="login-btn" onclick="doLogin()">Log In</button>
+    <div class="login-error" id="login-error">Incorrect username or password.</div>
+    <div class="login-footer">DSWD Hotline: 8-512-8700 | pantawid.dswd.gov.ph</div>
+  </div>
+</div>
+<header class="header">
+  <div class="header-logos">
+    <!-- Bagong Pilipinas Logo -->
+     <img src="Bagong_Pilipinas_Logo.svg" alt="" style="height: 6vh">
+    <!-- <svg height="44" viewBox="0 0 110 110" fill="auto" xmlns="Bagong_Pilipinas_Logo.svg" aria-label="Bagong Pilipinas"> -->
+      <!-- <circle cx="55" cy="55" r="53" fill="white"/>
+      <circle cx="55" cy="55" r="45" fill="#0038A8"/>
+      <path d="M55 14 L55 96" stroke="#CE1126" stroke-width="3.5"/>
+      <path d="M17 55 L93 55" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+      <circle cx="55" cy="55" r="13" fill="#FCD116"/>
+      <g stroke="#FCD116" stroke-width="2.2" stroke-linecap="round">
+        <line x1="55" y1="37" x2="55" y2="31"/>
+        <line x1="55" y1="73" x2="55" y2="79"/>
+        <line x1="37" y1="55" x2="31" y2="55"/>
+        <line x1="73" y1="55" x2="79" y2="55"/>
+        <line x1="42.3" y1="42.3" x2="37.8" y2="37.8"/>
+        <line x1="67.7" y1="67.7" x2="72.2" y2="72.2"/>
+        <line x1="67.7" y1="42.3" x2="72.2" y2="37.8"/>
+        <line x1="42.3" y1="67.7" x2="37.8" y2="72.2"/>
+      </g>
+      <g fill="#FCD116">
+        <polygon points="25,28 26.2,32 30.4,32 27.1,34.4 28.3,38.4 25,36 21.7,38.4 22.9,34.4 19.6,32 23.8,32" transform="scale(0.75) translate(8,8)"/>
+        <polygon points="25,28 26.2,32 30.4,32 27.1,34.4 28.3,38.4 25,36 21.7,38.4 22.9,34.4 19.6,32 23.8,32" transform="scale(0.75) translate(30,45)"/>
+        <polygon points="25,28 26.2,32 30.4,32 27.1,34.4 28.3,38.4 25,36 21.7,38.4 22.9,34.4 19.6,32 23.8,32" transform="scale(0.75) translate(-12,45)"/>
+      </g>
+      <text x="55" y="97" text-anchor="middle" font-family="Arial" font-size="7" font-weight="700" fill="white" letter-spacing="0.3">BAGONG PILIPINAS</text> -->
+    </svg>
+
+    <!-- DSWD Logo -->
+    <img src="DSWD-logo-2.svg" alt="" style="height: 6vh">
+    <!-- <svg height="44" viewBox="0 0 130 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DSWD">
+      <path d="M34 12 C34 12 18 12 18 30 C18 44 34 56 34 56 C34 56 50 44 50 30 C50 12 34 12 34 12Z" fill="#CC0001"/>
+      <path d="M18 44 C12 36 18 22 30 30" stroke="#003087" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M50 44 C56 36 50 22 38 30" stroke="#003087" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M22 52 C16 50 14 58 22 58 L46 58 C54 58 52 50 46 52" stroke="#003087" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <text x="60" y="30" font-family="Arial" font-size="16" font-weight="900" fill="#003087" letter-spacing="0.5">DSWD</text>
+      <text x="60" y="42" font-family="Arial" font-size="5.5" fill="#003087">Department of Social Welfare</text>
+      <text x="60" y="50" font-family="Arial" font-size="5.5" fill="#003087">and Development</text>
+    </svg> -->
+
+    <!-- 4Ps Logo -->
+    <svg height="44" viewBox="0 0 100 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="4Ps Pantawid Pamilyang Pilipino Program">
+      <rect width="100" height="72" rx="6" fill="#003087"/>
+      <rect x="0" y="0" width="100" height="9" rx="0" fill="#CC0001"/>
+      <rect x="0" y="63" width="100" height="9" rx="0" fill="#CC0001"/>
+      <text x="50" y="46" text-anchor="middle" font-family="Arial" font-size="30" font-weight="900" fill="#FCD116">4Ps</text>
+      <text x="50" y="57" text-anchor="middle" font-family="Arial" font-size="4.8" fill="rgba(255,255,255,0.85)" letter-spacing="0.2">PANTAWID PAMILYANG</text>
+      <text x="50" y="63" text-anchor="middle" font-family="Arial" font-size="4.8" fill="rgba(255,255,255,0.85)" letter-spacing="0.2">PILIPINO PROGRAM</text>
+    </svg>
+
+    <div class="header-title-block">
+      <div class="header-title">4Ps QUALIFIER SYSTEM 2026</div>
+      <div class="header-sub">DEPARTMENT OF SOCIAL WELFARE AND DEVELOPMENT</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="hdr-stat t"><div class="hdr-stat-val" id="hdr-total">0</div><div class="hdr-stat-lbl">TOTAL</div></div>
+    <div class="hdr-stat q"><div class="hdr-stat-val" id="hdr-q">0</div><div class="hdr-stat-lbl">QUALIFIED</div></div>
+    <div class="hdr-stat d"><div class="hdr-stat-val" id="hdr-d">0</div><div class="hdr-stat-lbl">DISQUALIFIED</div></div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- MAIN MENU -->
+  <div class="view active" id="view-menu">
+    <div class="menu-header">
+      <h1>Pantawid Pamilyang Pilipino Program</h1>
+      <div class="menu-divider"></div>
+      <p>Government Financial Assistance Eligibility Checker &amp; Record System — 2026</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card" onclick="goTo('register')">
+        <div class="menu-icon mi-blue">📋</div>
+        <div><div class="menu-card-num">OPTION 1</div><div class="menu-card-title">Register New Household</div><div class="menu-card-desc">Submit household data and check 4Ps eligibility</div></div>
+      </div>
+      <div class="menu-card" onclick="goTo('qualified')">
+        <div class="menu-icon mi-green">✅</div>
+        <div><div class="menu-card-num">OPTION 2</div><div class="menu-card-title">View Qualified Households</div><div class="menu-card-desc">Browse all households that passed eligibility</div></div>
+      </div>
+      <div class="menu-card" onclick="goTo('disqualified')">
+        <div class="menu-icon mi-red">❌</div>
+        <div><div class="menu-card-num">OPTION 3</div><div class="menu-card-title">View Disqualified Households</div><div class="menu-card-desc">Browse households that did not qualify</div></div>
+      </div>
+      <div class="menu-card" onclick="goTo('lookup')">
+        <div class="menu-icon mi-blue">🔍</div>
+        <div><div class="menu-card-num">OPTION 4</div><div class="menu-card-title">Look Up a Household</div><div class="menu-card-desc">Search any record by household surname</div></div>
+      </div>
+      <div class="menu-card" onclick="goTo('summary')">
+        <div class="menu-icon mi-gold">📊</div>
+        <div><div class="menu-card-num">OPTION 5</div><div class="menu-card-title">View Summary Statistics</div><div class="menu-card-desc">Overall counts and qualification rate</div></div>
+      </div>
+      <div class="menu-card" onclick="openClearModal()">
+        <div class="menu-icon mi-gray">🗑️</div>
+        <div><div class="menu-card-num">OPTION 6</div><div class="menu-card-title">Clear Records</div><div class="menu-card-desc">Permanently delete qualified or disqualified records</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;font-size:12px;color:var(--text-muted);">
+      DSWD Hotline: <strong>8-512-8700</strong> &nbsp;|&nbsp; pantawid.dswd.gov.ph
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="view" id="view-register">
+    <div class="page-header">
+      <button class="back-btn" onclick="goTo('menu')">← Main Menu</button>
+      <div class="ph-titles"><h2>Register New Household</h2><p>Complete all 5 sections to check eligibility</p></div>
+    </div>
+    <div class="stepper" id="stepper">
+      <div class="step active" id="sdot-1"><div class="step-circle">1</div><span>Basic Info</span></div>
+      <div class="step-line" id="sline-1"></div>
+      <div class="step" id="sdot-2"><div class="step-circle">2</div><span>Composition</span></div>
+      <div class="step-line" id="sline-2"></div>
+      <div class="step" id="sdot-3"><div class="step-circle">3</div><span>Financial</span></div>
+      <div class="step-line" id="sline-3"></div>
+      <div class="step" id="sdot-4"><div class="step-circle">4</div><span>CBMS</span></div>
+      <div class="step-line" id="sline-4"></div>
+      <div class="step" id="sdot-5"><div class="step-circle">5</div><span>Vulnerability</span></div>
+    </div>
+
+    <div class="card step-panel" id="panel-1">
+      <div class="card-label">Section 1 of 5 — Basic Information</div>
+      <div class="form-grid">
+        <div class="form-group full"><label>Household Surname</label><input type="text" id="f-surname" placeholder="e.g. Santos" maxlength="63"></div>
+        <div class="form-group full"><label>Total Family Members (including parents)</label><input type="number" id="f-famsize" min="1" max="20" placeholder="Enter number (1–20)"></div>
+      </div>
+      <div class="form-nav"><span></span><button class="btn btn-primary" onclick="nextStep(1)">Next →</button></div>
+    </div>
+
+    <div class="card step-panel" id="panel-2" style="display:none">
+      <div class="card-label">Section 2 of 5 — Household Composition</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Children aged 0–18 years old</label><input type="number" id="f-children" min="0" max="20" placeholder="0–20"></div>
+        <div class="form-group"><label>Pregnant members in household</label><input type="number" id="f-pregnant" min="0" max="5" placeholder="0–5"></div>
+      </div>
+      <div class="form-nav">
+        <button class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+        <button class="btn btn-primary" onclick="nextStep(2)">Next →</button>
+      </div>
+    </div>
+
+    <div class="card step-panel" id="panel-3" style="display:none">
+      <div class="card-label">Section 3 of 5 — Financial &amp; Geographic Information</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Geographic Classification</label>
+          <div class="radio-group" style="margin-top:4px;">
+            <div class="radio-card" id="loc-urban" onclick="selLoc('urban')"><div class="radio-dot" id="rdot-urban"></div>Urban</div>
+            <div class="radio-card" id="loc-rural" onclick="selLoc('rural')"><div class="radio-dot" id="rdot-rural"></div>Rural</div>
+          </div>
+          <label style="margin-top:12px;">Income Threshold (auto-filled)</label>
+          <input type="text" id="f-thresh-disp" readonly placeholder="Select location first">
+        </div>
+        <div class="form-group">
+          <label>Total Monthly Household Income (PHP)</label>
+          <input type="number" id="f-income" min="0" max="999999.99" step="0.01" placeholder="0.00">
+        </div>
+      </div>
+      <div class="form-nav">
+        <button class="btn btn-secondary" onclick="prevStep(3)">← Back</button>
+        <button class="btn btn-primary" onclick="nextStep(3)">Next →</button>
+      </div>
+    </div>
+
+    <div class="card step-panel" id="panel-4" style="display:none">
+      <div class="card-label">Section 4 of 5 — CBMS / Listahanan Status</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>CBMS / Listahanan Classification</label>
+          <div class="radio-group" style="margin-top:4px;">
+            <div class="radio-card" id="cbms-1" onclick="selCBMS(1)"><div class="radio-dot" id="cdot-1"></div>Poor</div>
+            <div class="radio-card" id="cbms-2" onclick="selCBMS(2)"><div class="radio-dot" id="cdot-2"></div>Near-Poor</div>
+            <div class="radio-card" id="cbms-3" onclick="selCBMS(3)"><div class="radio-dot" id="cdot-3"></div>Not Poor / Not Listed</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Previous 4Ps Beneficiary?</label>
+          <div class="radio-group" style="margin-top:4px;">
+            <div class="radio-card" id="prev-1" onclick="selPrev(1)"><div class="radio-dot" id="pdot-1"></div>Yes</div>
+            <div class="radio-card" id="prev-2" onclick="selPrev(2)"><div class="radio-dot" id="pdot-2"></div>No</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-nav">
+        <button class="btn btn-secondary" onclick="prevStep(4)">← Back</button>
+        <button class="btn btn-primary" onclick="nextStep(4)">Next →</button>
+      </div>
+    </div>
+
+    <div class="card step-panel" id="panel-5" style="display:none">
+      <div class="card-label">Section 5 of 5 — Vulnerability Priority Categories</div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Select ALL categories that apply. You may skip if none apply.</p>
+      <div class="vuln-grid" id="vuln-grid"></div>
+      <div class="form-nav">
+        <button class="btn btn-secondary" onclick="prevStep(5)">← Back</button>
+        <button class="btn btn-primary" onclick="submitForm()">Check Eligibility ▶</button>
+      </div>
+    </div>
+
+    <div id="result-area" style="display:none;"></div>
+  </div>
+
+  <!-- QUALIFIED -->
+  <div class="view" id="view-qualified">
+    <div class="page-header">
+      <button class="back-btn" onclick="goTo('menu')">← Main Menu</button>
+      <div class="ph-titles"><h2>Qualified Households</h2><p id="q-subtitle">Loading…</p></div>
+    </div>
+    <div id="q-list"></div>
+  </div>
+
+  <!-- DISQUALIFIED -->
+  <div class="view" id="view-disqualified">
+    <div class="page-header">
+      <button class="back-btn" onclick="goTo('menu')">← Main Menu</button>
+      <div class="ph-titles"><h2>Disqualified Households</h2><p id="d-subtitle">Loading…</p></div>
+    </div>
+    <div id="d-list"></div>
+  </div>
+
+  <!-- LOOKUP -->
+  <div class="view" id="view-lookup">
+    <div class="page-header">
+      <button class="back-btn" onclick="goTo('menu')">← Main Menu</button>
+      <div class="ph-titles"><h2>Household Lookup</h2><p>Search by surname across all records</p></div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="lookup-input" placeholder="Type a surname to search…" oninput="doLookup()">
+    </div>
+    <div id="lookup-results"></div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="view" id="view-summary">
+    <div class="page-header">
+      <button class="back-btn" onclick="goTo('menu')">← Main Menu</button>
+      <div class="ph-titles"><h2>Summary Statistics</h2><p>Overview of all processed households</p></div>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-card t"><div class="sum-val" id="sum-total">0</div><div class="sum-lbl">Total Processed</div></div>
+      <div class="sum-card q"><div class="sum-val" id="sum-q">0</div><div class="sum-lbl">Qualified</div></div>
+      <div class="sum-card d"><div class="sum-val" id="sum-d">0</div><div class="sum-lbl">Disqualified</div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Qualification Rate</div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px;">
+        <span style="font-size:34px;font-weight:700;color:var(--blue)" id="sum-rate">0%</span>
+        <span style="font-size:13px;color:var(--text-muted)">of all households qualify</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="sum-bar" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Export Records</div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Download records in the same format as the original system files.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="exportData('qualified')">⬇ Export Qualified (.txt)</button>
+        <button class="btn btn-secondary" onclick="exportData('disqualified')">⬇ Export Disqualified (.txt)</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CLEAR MODAL -->
+<div class="modal-overlay" id="clear-modal">
+  <div class="modal">
+    <h3>🗑️ Clear Records</h3>
+    <p>Choose what to permanently delete. This action cannot be undone.</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="radio-card" id="clropt-1" onclick="selClearOpt(1)"><div class="radio-dot" id="cldot-1"></div>Clear Qualified Records only</div>
+      <div class="radio-card" id="clropt-2" onclick="selClearOpt(2)"><div class="radio-dot" id="cldot-2"></div>Clear Disqualified Records only</div>
+      <div class="radio-card" id="clropt-3" onclick="selClearOpt(3)"><div class="radio-dot" id="cldot-3"></div>Clear ALL Records</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeClearModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmClear()">Confirm Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+const STORE_Q='4ps_q_v2', STORE_D='4ps_d_v2';
+let QL=JSON.parse(localStorage.getItem(STORE_Q)||'[]');
+let DL=JSON.parse(localStorage.getItem(STORE_D)||'[]');
+
+const PU=16000, PR=12000;
+const VL=['','Solo Parent','Person with Disability (PWD)','Indigenous People (IP)','Family in GIDA','Farmer','Fisherfolk','Homeless Family'];
+
+// Build vuln grid
+(function(){
+  const g=document.getElementById('vuln-grid');
+  for(let i=1;i<=7;i++){
+    const el=document.createElement('div');
+    el.className='vuln-item';el.id='vi-'+i;
+    el.innerHTML=`<div class="vuln-check" id="vc-${i}">✓</div>${VL[i]}`;
+    el.onclick=()=>toggleV(i);g.appendChild(el);
+  }
+})();
+function toggleV(i){document.getElementById('vi-'+i).classList.toggle('sel');}
+
+// Form state
+let sLoc='',sCBMS=0,sPrev=0;
+
+function selLoc(v){
+  sLoc=v;
+  ['urban','rural'].forEach(x=>{
+    const c=document.getElementById('loc-'+x),d=document.getElementById('rdot-'+x);
+    c.classList.toggle('sel',x===v);
+    d.style.cssText=x===v?'border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff;':'';
+  });
+  document.getElementById('f-thresh-disp').value='PHP '+(v==='urban'?PU:PR).toLocaleString('en-PH',{minimumFractionDigits:2});
+}
+function selCBMS(n){
+  sCBMS=n;
+  [1,2,3].forEach(i=>{
+    document.getElementById('cbms-'+i).classList.toggle('sel',i===n);
+    document.getElementById('cdot-'+i).style.cssText=i===n?'border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff;':'';
+  });
+}
+function selPrev(n){
+  sPrev=n;
+  [1,2].forEach(i=>{
+    document.getElementById('prev-'+i).classList.toggle('sel',i===n);
+    document.getElementById('pdot-'+i).style.cssText=i===n?'border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff;':'';
+  });
+}
+
+// Stepper
+function updateStepper(s){
+  for(let i=1;i<=5;i++){
+    const d=document.getElementById('sdot-'+i);
+    d.className='step';
+    if(i<s)d.classList.add('done');
+    else if(i===s)d.classList.add('active');
+    if(i<5){const l=document.getElementById('sline-'+i);if(l)l.style.background=i<s?'var(--green)':'var(--border)';}
+  }
+}
+function showPanel(n){
+  document.querySelectorAll('.step-panel').forEach(p=>p.style.display='none');
+  document.getElementById('panel-'+n).style.display='block';
+  document.getElementById('result-area').style.display='none';
+  updateStepper(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function validate(s){
+  if(s===1){
+    if(!document.getElementById('f-surname').value.trim())return showToast('Please enter a household surname.','error'),false;
+    const fs=parseInt(document.getElementById('f-famsize').value);
+    if(!fs||fs<1||fs>20)return showToast('Family members must be 1–20.','error'),false;
+  }
+  if(s===2){
+    const ch=parseInt(document.getElementById('f-children').value),pg=parseInt(document.getElementById('f-pregnant').value);
+    if(isNaN(ch)||ch<0||ch>20)return showToast('Children count must be 0–20.','error'),false;
+    if(isNaN(pg)||pg<0||pg>5)return showToast('Pregnant members must be 0–5.','error'),false;
+  }
+  if(s===3){
+    if(!sLoc)return showToast('Please select a geographic classification.','error'),false;
+    const inc=parseFloat(document.getElementById('f-income').value);
+    if(isNaN(inc)||inc<0||inc>999999.99)return showToast('Please enter a valid monthly income.','error'),false;
+  }
+  if(s===4){
+    if(!sCBMS)return showToast('Please select CBMS / Listahanan status.','error'),false;
+    if(!sPrev)return showToast('Please indicate prior beneficiary status.','error'),false;
+  }
+  return true;
+}
+function nextStep(s){if(validate(s))showPanel(s+1);}
+function prevStep(s){showPanel(s-1);}
+
+// Navigation
+function goTo(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='qualified')renderList('qualified');
+  if(v==='disqualified')renderList('disqualified');
+  if(v==='summary')renderSummary();
+  if(v==='lookup'){document.getElementById('lookup-input').value='';document.getElementById('lookup-results').innerHTML='';}
+}
+
+// Submit
+function submitForm(){
+  const surname=document.getElementById('f-surname').value.trim()||'Unknown';
+  const familySize=parseInt(document.getElementById('f-famsize').value);
+  const children=parseInt(document.getElementById('f-children').value);
+  const pregnant=parseInt(document.getElementById('f-pregnant').value);
+  const location=sLoc==='urban'?1:2;
+  const threshold=location===1?PU:PR;
+  const income=parseFloat(document.getElementById('f-income').value);
+  const cbms=sCBMS,prev=sPrev;
+  const vulnFlags=[false];let vulnBonus=false;
+  for(let i=1;i<=7;i++){const on=document.getElementById('vi-'+i).classList.contains('sel');vulnFlags.push(on);if(on)vulnBonus=true;}
+  let qualifies=true,r1=false,r2=false,r3=false;
+  if(cbms===3){qualifies=false;r1=true;}
+  if(income>threshold){qualifies=false;r2=true;}
+  if(children===0&&pregnant===0){qualifies=false;r3=true;}
+  const reviewFlag=prev===1;
+  const now=new Date();
+  const dateRecorded=now.toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'2-digit'})+' '+now.toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'});
+  const h={surname,familySize,children,pregnant,location,threshold,income,cbms,prev,vulnFlags,vulnBonus,qualifies,reviewFlag,dateRecorded,id:Date.now()};
+  if(qualifies){QL.push(h);localStorage.setItem(STORE_Q,JSON.stringify(QL));}
+  else{DL.push(h);localStorage.setItem(STORE_D,JSON.stringify(DL));}
+  updateHdr();showResult(h,r1,r2,r3);
+}
+
+function getVStr(h){const v=[];for(let i=1;i<=7;i++)if(h.vulnFlags[i])v.push(VL[i]);return v.length?v.join(', '):'None';}
+
+function showResult(h,r1,r2,r3){
+  document.querySelectorAll('.step-panel').forEach(p=>p.style.display='none');
+  const locStr=h.location===1?'Urban':'Rural';
+  const cbmsStr=h.cbms===1?'Poor':h.cbms===2?'Near-Poor':'Not Poor / Not Listed';
+  const incPct=Math.min((h.income/h.threshold)*100,100).toFixed(1);
+  const incOver=h.income>h.threshold;
+  const vulnStr=getVStr(h);
+  let reasons='';
+  if(h.qualifies){
+    reasons+=`<div class="reason-item pass"><span class="reason-icon">✓</span> Identified as poor or near-poor under CBMS/Listahanan</div>`;
+    reasons+=`<div class="reason-item pass"><span class="reason-icon">✓</span> Monthly income within the ${locStr.toLowerCase()} threshold (PHP ${h.threshold.toLocaleString('en-PH',{minimumFractionDigits:2})})</div>`;
+    if(h.children>0)reasons+=`<div class="reason-item pass"><span class="reason-icon">✓</span> Has ${h.children} child(ren) aged 0–18</div>`;
+    if(h.pregnant>0)reasons+=`<div class="reason-item pass"><span class="reason-icon">✓</span> Has ${h.pregnant} pregnant member(s)</div>`;
+    if(h.vulnBonus)reasons+=`<div class="reason-item pass"><span class="reason-icon">✓</span> Belongs to a vulnerability priority group</div>`;
+  } else {
+    if(r1)reasons+=`<div class="reason-item fail"><span class="reason-icon">✗</span> Not identified as poor or near-poor under CBMS/Listahanan</div>`;
+    if(r2)reasons+=`<div class="reason-item fail"><span class="reason-icon">✗</span> Income (PHP ${h.income.toLocaleString('en-PH',{minimumFractionDigits:2})}) exceeds the ${locStr.toLowerCase()} threshold (PHP ${h.threshold.toLocaleString('en-PH',{minimumFractionDigits:2})})</div>`;
+    if(r3)reasons+=`<div class="reason-item fail"><span class="reason-icon">✗</span> No children aged 0–18 and no pregnant members</div>`;
+  }
+  const area=document.getElementById('result-area');
+  area.style.display='block';
+  area.innerHTML=`
+    <div class="result-banner ${h.qualifies?'qualified':'disqualified'}">
+      <div class="result-icon">${h.qualifies?'✅':'❌'}</div>
+      <div><div class="result-title">${h.qualifies?'QUALIFIED':'DISQUALIFIED'}</div>
+      <div class="result-sub">The <strong>${esc(h.surname)}</strong> household ${h.qualifies?'qualifies for':'does not qualify for'} the 4Ps / Pantawid program.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Household Details</div>
+      <table class="detail-table">
+        <tr><td>Surname</td><td>${esc(h.surname)}</td></tr>
+        <tr><td>Family Size</td><td>${h.familySize} member(s)</td></tr>
+        <tr><td>Location</td><td>${locStr}</td></tr>
+        <tr><td>Monthly Income</td><td>PHP ${h.income.toLocaleString('en-PH',{minimumFractionDigits:2})}<div class="inc-track"><div class="inc-fill ${incOver?'over':'safe'}" style="width:${incPct}%"></div></div></td></tr>
+        <tr><td>Income Threshold</td><td>PHP ${h.threshold.toLocaleString('en-PH',{minimumFractionDigits:2})}</td></tr>
+        <tr><td>Children (0–18)</td><td>${h.children}</td></tr>
+        <tr><td>Pregnant Members</td><td>${h.pregnant}</td></tr>
+        <tr><td>CBMS Status</td><td>${cbmsStr}</td></tr>
+        <tr><td>Prior Beneficiary</td><td>${h.prev===1?'Yes':'No'}</td></tr>
+        <tr><td>Vulnerability</td><td style="font-size:12px;">${esc(vulnStr)}</td></tr>
+        <tr><td>Date Recorded</td><td>${h.dateRecorded}</td></tr>
+      </table>
+      ${h.reviewFlag?'<div class="note-banner" style="margin-top:1rem;"><span>⚠️</span> Prior beneficiary – flagged for DSWD review.</div>':''}
+    </div>
+    <div class="card">
+      <div class="card-label">${h.qualifies?'Criteria Met':'Reasons for Disqualification'}</div>
+      <div class="reasons">${reasons}</div>
+    </div>
+    <div class="hotline-bar"><span>ℹ️</span> For assistance, visit your local DSWD office or barangay hall. &nbsp;<strong>DSWD Hotline: 8-512-8700</strong>&nbsp;|&nbsp;pantawid.dswd.gov.ph</div>
+    <div style="display:flex;gap:10px;margin-top:1.5rem;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="resetForm()">＋ Register Another Household</button>
+      <button class="btn btn-secondary" onclick="goTo('${h.qualifies?'qualified':'disqualified'}')">View ${h.qualifies?'Qualified':'Disqualified'} Records</button>
+      <button class="btn btn-secondary" onclick="goTo('menu')">← Main Menu</button>
+    </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+  showToast(h.qualifies?'✅ Registered as QUALIFIED':'❌ Registered as DISQUALIFIED',h.qualifies?'success':'error');
+}
+
+function resetForm(){
+  ['f-surname','f-famsize','f-children','f-pregnant','f-income'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-thresh-disp').value='';
+  sLoc='';sCBMS=0;sPrev=0;
+  ['urban','rural'].forEach(x=>{document.getElementById('loc-'+x).classList.remove('sel');document.getElementById('rdot-'+x).style.cssText='';});
+  [1,2,3].forEach(i=>{document.getElementById('cbms-'+i).classList.remove('sel');document.getElementById('cdot-'+i).style.cssText='';});
+  [1,2].forEach(i=>{document.getElementById('prev-'+i).classList.remove('sel');document.getElementById('pdot-'+i).style.cssText='';});
+  for(let i=1;i<=7;i++)document.getElementById('vi-'+i).classList.remove('sel');
+  showPanel(1);
+}
+
+// Record lists
+function renderList(type){
+  const list=type==='qualified'?QL:DL,tag=type==='qualified'?'q':'d';
+  document.getElementById(tag+'-subtitle').textContent=list.length?`${list.length} household(s) on record`:'No records yet';
+  const c=document.getElementById(tag+'-list');
+  if(!list.length){c.innerHTML=`<div class="empty"><div class="empty-icon">📋</div><h3>No ${type} households yet</h3><p>Register households to see them here.</p></div>`;return;}
+  c.innerHTML=list.map((h,i)=>{
+    const ls=h.location===1?'Urban':'Rural',cs=h.cbms===1?'Poor':h.cbms===2?'Near-Poor':'Not Listed',vs=getVStr(h);
+    return `<div class="record-card" id="rc-${type}-${i}" onclick="toggleExp('${type}',${i})">
+      <div class="record-top">
+        <div class="record-num">#${i+1}</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="record-name">${esc(h.surname)}</div>
+            ${h.reviewFlag?'<span class="tag tag-review">REVIEW</span>':''}
+          </div>
+          <div class="record-meta">${h.familySize} members · ${ls} · PHP ${h.income.toLocaleString('en-PH',{minimumFractionDigits:2})}/mo · ${h.dateRecorded}</div>
+        </div>
+        <span class="tag tag-${tag}">${type.toUpperCase()}</span>
+        <span class="expand-arrow">▾</span>
+      </div>
+      <div class="record-expand">
+        <table class="detail-table">
+          <tr><td>Children (0–18)</td><td>${h.children}</td></tr>
+          <tr><td>Pregnant Members</td><td>${h.pregnant}</td></tr>
+          <tr><td>CBMS Status</td><td>${cs}</td></tr>
+          <tr><td>Prior Beneficiary</td><td>${h.prev===1?'Yes':'No'}</td></tr>
+          <tr><td>Threshold</td><td>PHP ${h.threshold.toLocaleString('en-PH',{minimumFractionDigits:2})}</td></tr>
+          <tr><td>Vulnerability</td><td style="font-size:12px;">${esc(vs)}</td></tr>
+        </table>
+        ${h.reviewFlag?'<div class="note-banner" style="margin-top:8px;"><span>⚠️</span> Prior beneficiary – flagged for DSWD review</div>':''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleExp(type,i){document.getElementById('rc-'+type+'-'+i).classList.toggle('open');}
+
+// Lookup
+function doLookup(){
+  const q=document.getElementById('lookup-input').value.trim().toUpperCase();
+  const c=document.getElementById('lookup-results');
+  if(!q){c.innerHTML='';return;}
+  const all=[...QL.map(h=>({...h,_t:'qualified'})),...DL.map(h=>({...h,_t:'disqualified'}))].filter(h=>h.surname.toUpperCase().includes(q));
+  if(!all.length){c.innerHTML=`<div class="empty"><div class="empty-icon">🔍</div><h3>No results found</h3><p>No household with surname containing "${esc(q)}"</p></div>`;return;}
+  c.innerHTML=`<p style="font-size:12px;color:var(--text-muted);margin-bottom:1rem;">${all.length} record(s) found</p>`+
+    all.map((h,i)=>{
+      const tag=h._t==='qualified'?'q':'d',ls=h.location===1?'Urban':'Rural',cs=h.cbms===1?'Poor':h.cbms===2?'Near-Poor':'Not Listed',vs=getVStr(h);
+      return `<div class="record-card" id="lu-${i}" onclick="document.getElementById('lu-${i}').classList.toggle('open')">
+        <div class="record-top">
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="record-name">${esc(h.surname)}</div>
+              ${h.reviewFlag?'<span class="tag tag-review">REVIEW</span>':''}
+            </div>
+            <div class="record-meta">${h.familySize} members · ${ls} · PHP ${h.income.toLocaleString('en-PH',{minimumFractionDigits:2})}/mo · ${h.dateRecorded}</div>
+          </div>
+          <span class="tag tag-${tag}">${h._t.toUpperCase()}</span>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="record-expand">
+          <table class="detail-table">
+            <tr><td>Children (0–18)</td><td>${h.children}</td></tr>
+            <tr><td>Pregnant Members</td><td>${h.pregnant}</td></tr>
+            <tr><td>CBMS Status</td><td>${cs}</td></tr>
+            <tr><td>Prior Beneficiary</td><td>${h.prev===1?'Yes':'No'}</td></tr>
+            <tr><td>Threshold</td><td>PHP ${h.threshold.toLocaleString('en-PH',{minimumFractionDigits:2})}</td></tr>
+            <tr><td>Vulnerability</td><td style="font-size:12px;">${esc(vs)}</td></tr>
+          </table>
+          ${h.reviewFlag?'<div class="note-banner" style="margin-top:8px;"><span>⚠️</span> Prior beneficiary – flagged for DSWD review</div>':''}
+        </div>
+      </div>`;
+    }).join('');
+}
+
+// Summary
+function renderSummary(){
+  const t=QL.length+DL.length,q=QL.length,d=DL.length,r=t>0?Math.round((q/t)*1000)/10:0;
+  document.getElementById('sum-total').textContent=t;
+  document.getElementById('sum-q').textContent=q;
+  document.getElementById('sum-d').textContent=d;
+  document.getElementById('sum-rate').textContent=r+'%';
+  document.getElementById('sum-bar').style.width=r+'%';
+}
+
+// Clear
+let clearOpt=0;
+function openClearModal(){clearOpt=0;[1,2,3].forEach(i=>{document.getElementById('clropt-'+i).classList.remove('sel');document.getElementById('cldot-'+i).style.cssText='';});document.getElementById('clear-modal').classList.add('open');}
+function closeClearModal(){document.getElementById('clear-modal').classList.remove('open');}
+function selClearOpt(n){clearOpt=n;[1,2,3].forEach(i=>{document.getElementById('clropt-'+i).classList.toggle('sel',i===n);document.getElementById('cldot-'+i).style.cssText=i===n?'border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff;':''});}
+function confirmClear(){
+  if(!clearOpt){showToast('Please select what to clear.','error');return;}
+  let cq=0,cd=0;
+  if(clearOpt===1||clearOpt===3){cq=QL.length;QL=[];localStorage.setItem(STORE_Q,'[]');}
+  if(clearOpt===2||clearOpt===3){cd=DL.length;DL=[];localStorage.setItem(STORE_D,'[]');}
+  closeClearModal();updateHdr();
+  showToast(`Cleared: ${cq} qualified, ${cd} disqualified record(s)`,'success');
+}
+
+// Export
+function exportData(type){
+  const list=type==='qualified'?QL:DL;
+  if(!list.length){showToast('No '+type+' records to export.','error');return;}
+  let txt=`PANTAWID PAMILYANG PILIPINO PROGRAM (4Ps) - ${type.toUpperCase()} HOUSEHOLDS\nExported: ${new Date().toLocaleString('en-PH')}\n${'='.repeat(60)}\n\n`;
+  list.forEach((h,i)=>{txt+=`---\nRecord        : #${i+1}\nSurname       : ${h.surname}\nDate Recorded : ${h.dateRecorded}\nFamily Size   : ${h.familySize}\nChildren 0-18 : ${h.children}\nPregnant      : ${h.pregnant}\nLocation      : ${h.location===1?'Urban':'Rural'}\nIncome        : PHP ${h.income.toFixed(2)}\nThreshold     : PHP ${h.threshold.toFixed(2)}\nCBMS Status   : ${h.cbms===1?'Poor':h.cbms===2?'Near-Poor':'Not Poor / Not Listed'}\nPrior Benef.  : ${h.prev===1?'Yes':'No'}\nVulnerability : ${getVStr(h)}\nStatus        : ${type.toUpperCase()}\n${h.reviewFlag?'Note          : Prior beneficiary - for DSWD review\n':''}\n`;});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=type+'_households.txt';a.click();
+  showToast(`Exported ${list.length} ${type} record(s).`,'success');
+}
+
+// Header stats
+function updateHdr(){
+  const t=QL.length+DL.length;
+  document.getElementById('hdr-total').textContent=t;
+  document.getElementById('hdr-q').textContent=QL.length;
+  document.getElementById('hdr-d').textContent=DL.length;
+}
+
+// Toast
+function showToast(msg,type){
+  const c=document.getElementById('toasts'),el=document.createElement('div');
+  el.className='toast '+type;
+  el.innerHTML=`<span style="color:${type==='success'?'var(--green)':'var(--red)'}">${type==='success'?'✅':'⚠️'}</span>${msg}`;
+  c.appendChild(el);
+  setTimeout(()=>{el.style.transition='opacity 0.3s';el.style.opacity='0';setTimeout(()=>el.remove(),300);},3000);
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+updateHdr();
+
+// LOGIN
+function doLogin(){
+  const u=document.getElementById("login-user").value.trim();
+  const p=document.getElementById("login-pass").value.trim();
+  const err=document.getElementById("login-error");
+  if(u==="admin"&&p==="admin"){
+    document.getElementById("login-screen").classList.add("hidden");
+    err.classList.remove("show");
+  } else {
+    err.classList.add("show");
+    document.getElementById("login-pass").value="";
+    document.getElementById("login-pass").focus();
+  }
+}
+</script>
+</body>
+</html>
